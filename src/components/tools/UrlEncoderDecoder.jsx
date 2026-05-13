@@ -1,0 +1,4 @@
+import { useState } from 'react';
+import Button from '../common/Button';
+import Input from '../common/Input';
+export default function UrlEncoderDecoder() { const [input, setInput] = useState(''); const [output, setOutput] = useState(''); const [error, setError] = useState(''); const decode = () => { try { setOutput(decodeURIComponent(input)); setError(''); } catch { setError('Invalid URL encoded value.'); } }; return <div className="tool-panel"><Input as="textarea" id="url-input" label="Input" rows="8" value={input} onChange={(e) => setInput(e.target.value)} /><Input as="textarea" id="url-output" label="Output" rows="8" className="mt-4" value={output} readOnly />{error && <p className="mt-3 text-sm text-red-700">{error}</p>}<div className="mt-4 flex gap-3"><Button onClick={() => { setOutput(encodeURIComponent(input)); setError(''); }}>Encode</Button><Button variant="secondary" onClick={decode}>Decode</Button></div></div>; }

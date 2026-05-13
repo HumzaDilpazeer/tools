@@ -1,0 +1,6 @@
+import { useState } from 'react';
+import Button from '../common/Button';
+import Input from '../common/Input';
+import { copyToClipboard } from '../../utils/helpers';
+const chars = { lower: 'abcdefghijklmnopqrstuvwxyz', upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', numbers: '0123456789', symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?' };
+export default function PasswordGenerator() { const [length, setLength] = useState(16); const [password, setPassword] = useState(''); const generate = () => { const pool = Object.values(chars).join(''); const cryptoValues = new Uint32Array(length); crypto.getRandomValues(cryptoValues); setPassword(Array.from(cryptoValues, (value) => pool[value % pool.length]).join('')); }; return <div className="tool-panel"><Input id="password-length" type="number" label="Password length" min="8" max="128" value={length} onChange={(e) => setLength(Number(e.target.value))} /><div className="mt-4 rounded-2xl bg-slate-950 p-4 font-mono text-sm text-white break-all">{password || 'Click generate to create a password'}</div><div className="mt-4 flex gap-3"><Button onClick={generate}>Generate</Button><Button variant="outline" onClick={() => copyToClipboard(password)} disabled={!password}>Copy</Button></div></div>; }

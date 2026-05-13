@@ -1,0 +1,6 @@
+import { useState } from 'react';
+import { submitContactForm } from '../api/user';
+import Button from '../components/common/Button';
+import Input from '../components/common/Input';
+import { getErrorMessage } from '../utils/helpers';
+export default function Contact() { const [form, setForm] = useState({ name: '', email: '', message: '' }); const [status, setStatus] = useState(''); const update = (key) => (e) => setForm({ ...form, [key]: e.target.value }); const submit = async (e) => { e.preventDefault(); setStatus('Sending...'); try { await submitContactForm(form); setStatus('Message sent successfully.'); setForm({ name: '', email: '', message: '' }); } catch (error) { setStatus(getErrorMessage(error)); } }; return <section className="mx-auto max-w-3xl px-4 py-12"><h1 className="text-4xl font-black text-slate-950">Contact us</h1><form onSubmit={submit} className="mt-8 grid gap-5 rounded-3xl bg-white p-6 shadow-soft"><Input id="name" label="Name" value={form.name} onChange={update('name')} required /><Input id="email" label="Email" type="email" value={form.email} onChange={update('email')} required /><Input as="textarea" id="message" label="Message" rows="6" value={form.message} onChange={update('message')} required /><Button type="submit">Send message</Button>{status && <p className="text-sm font-semibold text-slate-600">{status}</p>}</form></section>; }
