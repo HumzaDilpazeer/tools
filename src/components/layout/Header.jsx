@@ -1,0 +1,7 @@
+import { NavLink, Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { ROUTES } from '../../constants/constants';
+import { logout } from '../../features/auth/authSlice';
+import Button from '../common/Button';
+const navItems = [{ to: ROUTES.TOOLS, label: 'Tools' }, { to: ROUTES.ABOUT, label: 'About' }, { to: ROUTES.CONTACT, label: 'Contact' }];
+export default function Header() { const dispatch = useDispatch(); const { token } = useSelector((state) => state.auth); return <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur"><div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"><Link to={ROUTES.HOME} className="text-2xl font-black text-brand-700">Toolbox<span className="text-slate-950">Pro</span></Link><nav className="hidden items-center gap-6 md:flex">{navItems.map((item) => <NavLink key={item.to} to={item.to} className={({ isActive }) => `text-sm font-semibold ${isActive ? 'text-brand-700' : 'text-slate-600 hover:text-slate-950'}`}>{item.label}</NavLink>)}</nav><div className="flex items-center gap-3">{token ? <><Link className="text-sm font-semibold text-slate-700" to={ROUTES.DASHBOARD}>Dashboard</Link><Button variant="secondary" onClick={() => dispatch(logout())}>Logout</Button></> : <><Link className="text-sm font-semibold text-slate-700" to={ROUTES.LOGIN}>Login</Link><Link to={ROUTES.REGISTER}><Button>Register</Button></Link></>}</div></div></header>; }
